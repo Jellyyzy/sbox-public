@@ -166,7 +166,8 @@
         "FirePrefab": {
           "_type": "gameobject",
           "prefab": "prefabs/engine/ignite.prefab"
-        }
+        },
+        "FireHue": 30
       },
       {
         "__type": "Sandbox.ModelCollider",

@@ -25,6 +25,9 @@ public sealed class FortissimoWeapon : PackWeapon
 
 	[Property] public float BurnTime { get; set; } = 4f;
 
+	/// <summary>Цвет огня по цветовому кругу, от 0 до 360. При 30 огонь обычный.</summary>
+	[Property] public float FireHue { get; set; } = FireVictim.NormalHue;
+
 	/// <summary>Как выглядит огонь на цели.</summary>
 	[Property] public GameObject FirePrefab { get; set; }
 
@@ -107,7 +110,7 @@ public sealed class FortissimoWeapon : PackWeapon
 	{
 		if ( !enemy.IsValid() ) return;
 
-		enemy.GetOrAddComponent<FireVictim>().Ignite( FirePrefab, burnDamage, burnTime, attacker, GameObject );
+		enemy.GetOrAddComponent<FireVictim>().Ignite( FirePrefab, burnDamage, burnTime, FireHue, attacker, GameObject );
 
 		if ( push.Length < 1f ) return;
 
@@ -165,6 +168,7 @@ public sealed class FortissimoWeapon : PackWeapon
 		list.Add( new PackTunable( "final.push", "Финальный выстрел", "Сила отбрасывания", 0f, 1500f, 25f, () => FinalPush, v => FinalPush = v ) );
 		list.Add( new PackTunable( "burn.damage", "Поджог", "Урон в секунду", 0f, 100f, 1f, () => BurnDamage, v => BurnDamage = v ) );
 		list.Add( new PackTunable( "burn.time", "Поджог", "Сколько горит, сек", 0.5f, 15f, 0.5f, () => BurnTime, v => BurnTime = v ) );
+		list.Add( new PackTunable( "burn.hue", "Поджог", "Цвет огня (30 обычный, 120 зелёный, 240 синий)", 0f, 360f, 5f, () => FireHue, v => FireHue = v ) );
 
 		return list;
 	}

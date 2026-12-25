@@ -7,11 +7,15 @@ public sealed class FireVictim : Component
 {
 	const float DamageInterval = 0.5f;
 
+	/// <summary>Цвет, при котором огонь выглядит так, как его нарисовали в игре.</summary>
+	public const float NormalHue = 30f;
+
 	float _damage;
 	int _ticksLeft;
 	GameObject _attacker;
 	GameObject _weapon;
 	GameObject _flames;
+	float _hue;
 
 	TimeSince _damaged;
 
@@ -21,7 +25,7 @@ public sealed class FireVictim : Component
 		Flags |= ComponentFlags.NotNetworked | ComponentFlags.NotSaved;
 	}
 
-	public void Ignite( GameObject firePrefab, float damagePerSecond, float seconds, GameObject attacker, GameObject weapon )
+	public void Ignite( GameObject firePrefab, float damagePerSecond, float seconds, float hue, GameObject attacker, GameObject weapon )
 	{
 		_damage = damagePerSecond * DamageInterval;
 		_ticksLeft = (int)MathF.Round( seconds / DamageInterval );
@@ -29,8 +33,17 @@ public sealed class FireVictim : Component
 		_weapon = weapon;
 		_damaged = 0;
 
+		// Уже горящий огонь заменяем, только если с тех пор поменяли цвет
+		if ( _flames.IsValid() && _hue != hue )
+		{
+			_flames.Destroy();
+			_flames = null;
+		}
+
 		if ( !_flames.IsValid() )
-			_flames = SpawnFlames( firePrefab );
+			_flames = SpawnFlames( firePrefab, hue );
+
+		_hue = hue;
 	}
 
 	protected override void OnFixedUpdate()
@@ -52,7 +65,7 @@ public sealed class FireVictim : Component
 			_flames.Destroy();
 	}
 
-	GameObject SpawnFlames( GameObject prefab )
+	GameObject SpawnFlames( GameObject prefab, float hue )
 	{
 		if ( !prefab.IsValid() ) return null;
 
@@ -67,8 +80,43 @@ public sealed class FireVictim : Component
 		foreach ( var emitter in flames.GetComponentsInChildren<ParticleModelEmitter>( true ).ToArray() )
 			emitter.Target = GameObject;
 
+		if ( hue != NormalHue )
+			Recolor( flames, hue - NormalHue );
+
 		flames.Enabled = true;
 		return flames;
+	}
+
+	static void Recolor( GameObject flames, float shift )
+	{
+		foreach ( var effect in flames.GetComponentsInChildren<ParticleEffect>( true ).ToArray() )
+		{
+			effect.Tint = Shift( effect.Tint, shift );
+			effect.Gradient = Shift( effect.Gradient, shift );
+		}
+
+		// Свет, который огонь бросает вокруг
+		foreach ( var light in flames.GetComponentsInChildren<ParticleLightRenderer>( true ).ToArray() )
+			light.LightColor = Shift( light.LightColor, shift );
+	}
+
+	static ParticleGradient Shift( ParticleGradient gradient, float shift )
+	{
+		gradient.ConstantA = Shift( gradient.ConstantA, shift );
+		gradient.ConstantB = Shift( gradient.ConstantB, shift );
+		return gradient;
+	}
+
+	static Color Shift( Color color, float shift )
+	{
+		var hsv = color.ToHsv();
+
+		// У дыма цвета нет, он остаётся серым
+		if ( hsv.Saturation < 0.01f ) return color;
+
+		// Чем дальше от обычного цвета, тем он чище, иначе рыжий оттенок картинки огня его замутит
+		var pure = Math.Clamp( MathF.Abs( shift ) / 60f, 0f, 1f );
+		return hsv.WithHue( (hsv.Hue + shift + 360f) % 360f ).WithSaturation( MathX.Lerp( hsv.Saturation, 1f, pure ) );
 	}
 
 	void Hurt()
