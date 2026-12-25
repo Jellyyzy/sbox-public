@@ -12,8 +12,8 @@ public class PackModule : Component
 	public virtual void OnBulletHit( PackWeapon weapon, Vector3 position, Vector3 normal, GameObject target ) { }
 
 	/// <summary>
-	/// Оружие выстрелило. Вызывается у каждого игрока по одному разу на выстрел, поэтому здесь место
-	/// для эффектов, которые каждый рисует у себя сам. Урон и общие объекты делайте в OnBulletHit.
+	/// Оружие выстрелило. Вызывается у каждого игрока и на сервере по одному разу на выстрел,
+	/// поэтому здесь место для того, что каждый создаёт у себя сам. Урон наносите только на хосте.
 	/// </summary>
 	public virtual void OnShot( PackWeapon weapon, Vector3 muzzle, Vector3 direction ) { }
 

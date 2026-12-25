@@ -56,7 +56,7 @@
         "ApplyColor": true,
         "ApplyRotation": true,
         "ApplyShape": true,
-        "Bounce": 0.1,
+        "Bounce": 0,
         "Brightness": 1,
         "Bumpiness": 0,
         "Collision": true,
@@ -65,47 +65,43 @@
         "CollisionPrefabAlign": false,
         "CollisionPrefabChance": 1,
         "CollisionPrefabRotation": 0,
-        "CollisionRadius": 6,
+        "CollisionRadius": 12,
         "ConstantMovement": {
           "X": {
             "Type": "Range",
             "Evaluation": "Seed",
-            "Constants": "-6,6,0,0"
+            "Constants": "-4,4,0,0"
           },
           "Y": {
             "Type": "Range",
             "Evaluation": "Seed",
-            "Constants": "-6,6,0,0"
+            "Constants": "-4,4,0,0"
           },
-          "Z": {
-            "Type": "Range",
-            "Evaluation": "Seed",
-            "Constants": "0,5,0,0"
-          }
+          "Z": 0
         },
-        "Damping": 1.6,
+        "Damping": 1.2,
         "DieOnCollisionChance": 0,
         "FollowerPrefab": null,
         "FollowerPrefabChance": 1,
         "FollowerPrefabKill": true,
-        "Force": false,
-        "ForceDirection": "0,0,0",
+        "Force": true,
+        "ForceDirection": "0,0,-600",
         "ForceScale": 1,
         "ForceSpace": "World",
-        "Friction": 0.5,
+        "Friction": 0.15,
         "Gradient": {
           "Type": "Range",
           "Evaluation": "Particle",
-          "ConstantA": "0.21,0.88,0.75,1",
+          "ConstantA": "0.5025,0.516,0.9125,1",
           "ConstantB": "0.66,0.32,1,1"
         },
         "InitialPitch": 0,
         "InitialRoll": {
           "Type": "Range",
           "Evaluation": "Seed",
-          "Constants": "0,360,0,0"
+          "Constants": "-6,6,0,0"
         },
-        "InitialScale": 180,
+        "InitialScale": 63,
         "InitialVelocity": {
           "X": 0,
           "Y": 0,
@@ -176,7 +172,7 @@
         "SnapToFrame": false,
         "StartDelay": 0,
         "StartVelocity": 0,
-        "Stretch": 0,
+        "Stretch": -1.857143,
         "TimeScale": 1,
         "Timing": "GameTime",
         "Tint": "1,1,1,0.8",
@@ -196,7 +192,7 @@
         "BlurSpacing": 0.5,
         "CameraFadeFar": 48,
         "CameraFadeNear": 4,
-        "DepthFeather": 24,
+        "DepthFeather": 40,
         "FaceVelocity": false,
         "FogStrength": 1,
         "LeadingTrail": true,
@@ -250,6 +246,12 @@
         "StretchTime": 0.1,
         "TextureFilter": "Bilinear",
         "VelocityStretch": false
+      },
+      {
+        "__type": "FogCloud",
+        "__guid": "94742cf8-2566-4280-a1fb-9e0508cbf2b0",
+        "__enabled": true,
+        "Flags": 0
       },
       {
         "__type": "TemporaryEffect",

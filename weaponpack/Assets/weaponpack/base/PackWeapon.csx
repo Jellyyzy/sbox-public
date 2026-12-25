@@ -65,7 +65,7 @@ public class PackWeapon : IronSightsWeapon
 
 		var modules = GetComponents<PackModule>().ToArray();
 
-		if ( !shot.NoEvents && !Networking.IsDedicatedServer )
+		if ( !shot.NoEvents )
 		{
 			var direction = GetShotDirection( shot );
 			var muzzle = GetClearMuzzle();

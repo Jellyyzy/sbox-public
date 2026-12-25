@@ -43,7 +43,7 @@
         "ShakeDuration": 0.3,
         "ShakeFrequency": 40,
         "CanCancelReload": false,
-        "ClipMaxSize": 30,
+        "ClipMaxSize": 60,
         "DeployTime": 0.2,
         "DisplayIcon": {
           "$compiler": "texture",
@@ -115,7 +115,10 @@
         "OnComponentStart": null,
         "OnComponentUpdate": null,
         "PreferredSlot": 2,
-        "PrimaryAmmoType": null,
+        "PrimaryAmmoType": {
+          "Id": "c281a85b-14cd-4edf-a8a8-8e269d27b377",
+          "Path": "ammo/rifle.ammo"
+        },
         "PrimaryAutomatic": true,
         "PrimaryDelay": 0.1,
         "RagdollBodyShare": 0.3,
@@ -137,9 +140,9 @@
           "Action": null
         },
         "SlotOrder": 1,
-        "StartingAmmo": 0,
+        "StartingAmmo": 240,
         "UsableByNpcs": false,
-        "UsesAmmo": false,
+        "UsesAmmo": true,
         "UsesClips": true,
         "Value": 10,
         "ViewModelPrefab": {
@@ -166,8 +169,12 @@
         "Puffs": 2,
         "Opacity": 0.8,
         "Life": 8,
-        "Speed": 900,
-        "Hue": 0.5
+        "Hue": 1,
+        "FullSpeed": 600,
+        "EmptySpeed": 300,
+        "Damage": 5,
+        "SlowSpeed": 0.6,
+        "BindTime": 5
       },
       {
         "__type": "Sandbox.ModelCollider",
