@@ -1,0 +1,8 @@
+{
+  "Prefab": "weaponpack/weapons/boom_pistol/boom_pistol.prefab",
+  "Title": "Взрывной пистолет",
+  "Description": "Каждая пуля взрывается. Настройка: меню Q, утилиты, Weapon Pack.",
+  "Category": "Weapon",
+  "__references": [],
+  "__version": 0
+}
