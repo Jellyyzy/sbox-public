@@ -1,0 +1,8 @@
+{
+  "Prefab": "weaponpack/weapons/fortissimo/fortissimo.prefab",
+  "Title": "Фортиссимо",
+  "Description": "Пять выстрелов, затем огненный залп. Настройка: меню Q, утилиты, Weapon Pack.",
+  "Category": "Weapon",
+  "__references": [],
+  "__version": 0
+}

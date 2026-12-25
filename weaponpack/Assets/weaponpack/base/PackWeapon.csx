@@ -2,6 +2,7 @@
 /// Общая база оружия пака. Стрельбу, перезарядку, отдачу, прицеливание и сеть делает сам Sandbox,
 /// а база добавляет модули (PackModule) и настройку ползунками прямо в игре.
 /// Для оружия без особой логики отдельный скрипт не нужен: хватит этого компонента и модулей на префабе.
+/// Служебные методы здесь public, а не private: иначе скрипты s&box не находят их у оружия-наследника.
 /// </summary>
 [Title( "Pack Weapon" ), Category( "Weapon Pack" ), Icon( "construction" )]
 public class PackWeapon : IronSightsWeapon
@@ -30,7 +31,7 @@ public class PackWeapon : IronSightsWeapon
 
 	// Файл в папке данных Sandbox на компьютере хоста, поэтому значения переживают перезапуск игры
 	const string SaveFolder = "weaponpack";
-	string SavePath => $"{SaveFolder}/{WeaponId}.json";
+	protected string SavePath => $"{SaveFolder}/{WeaponId}.json";
 
 	protected override void OnStart()
 	{
@@ -82,7 +83,7 @@ public class PackWeapon : IronSightsWeapon
 	/// <summary>
 	/// Точка на конце ствола. Если стрелок упёрся стволом в стену, то точка перед стеной.
 	/// </summary>
-	Vector3 GetClearMuzzle()
+	public Vector3 GetClearMuzzle()
 	{
 		var muzzle = GetMuzzleTransform().Position;
 		if ( !HasOwner ) return muzzle;
@@ -99,7 +100,7 @@ public class PackWeapon : IronSightsWeapon
 	/// <summary>
 	/// Точку попадания присылает стрелявший, поэтому хост проверяет, что оружие могло туда достать.
 	/// </summary>
-	bool IsReachable( Vector3 position )
+	public bool IsReachable( Vector3 position )
 	{
 		if ( position.IsNaN || position.IsInfinity ) return false;
 		return position.Distance( WorldPosition ) <= Ballistics.Range + 512f;
@@ -182,10 +183,10 @@ public class PackWeapon : IronSightsWeapon
 	{
 		if ( !CanTune( Rpc.Caller ) || _defaults is null ) return;
 
-		SaveAndShare( _defaults, reset: true );
+		SaveAndShare( _defaults, true );
 	}
 
-	void SaveAndShare( Dictionary<string, float> values, bool reset = false )
+	public void SaveAndShare( Dictionary<string, float> values, bool reset = false )
 	{
 		var json = Json.Serialize( values );
 
@@ -205,7 +206,7 @@ public class PackWeapon : IronSightsWeapon
 		}
 	}
 
-	Dictionary<string, float> LoadSaved()
+	public Dictionary<string, float> LoadSaved()
 	{
 		if ( !FileSystem.Data.FileExists( SavePath ) ) return new();
 
@@ -220,9 +221,9 @@ public class PackWeapon : IronSightsWeapon
 		}
 	}
 
-	Dictionary<string, float> ReadTunables() => GetAllTunables().ToDictionary( x => x.Id, x => x.Get() );
+	public Dictionary<string, float> ReadTunables() => GetAllTunables().ToDictionary( x => x.Id, x => x.Get() );
 
-	static Dictionary<string, float> Merge( Dictionary<string, float> defaults, Dictionary<string, float> saved )
+	public static Dictionary<string, float> Merge( Dictionary<string, float> defaults, Dictionary<string, float> saved )
 	{
 		var result = new Dictionary<string, float>( defaults );
 		foreach ( var pair in saved )
@@ -234,7 +235,7 @@ public class PackWeapon : IronSightsWeapon
 		return result;
 	}
 
-	void ApplyTuning()
+	public void ApplyTuning()
 	{
 		if ( Tuning == _appliedTuning ) return;
 		_appliedTuning = Tuning;
@@ -269,7 +270,7 @@ public class PackWeapon : IronSightsWeapon
 		RemoveCrosshair();
 	}
 
-	void UpdateCrosshair()
+	public void UpdateCrosshair()
 	{
 		var camera = Scene.Camera;
 		var visible = !IsProxy && HasOwner && Owner.IsLocalPlayer && !IsAiming && camera.IsValid() && Hud.IsVisible( HudElement.Crosshair );
@@ -294,7 +295,7 @@ public class PackWeapon : IronSightsWeapon
 	/// <summary>
 	/// От первого лица это центр экрана, от третьего точка, куда на самом деле смотрит игрок.
 	/// </summary>
-	Vector2 GetAimPoint( CameraComponent camera )
+	public Vector2 GetAimPoint( CameraComponent camera )
 	{
 		if ( !Owner.Controller.IsValid() || !Owner.Controller.ThirdPerson )
 			return Screen.Size * 0.5f;
@@ -303,7 +304,7 @@ public class PackWeapon : IronSightsWeapon
 		return camera.PointToScreenPixels( trace.EndPosition );
 	}
 
-	void RemoveCrosshair()
+	public void RemoveCrosshair()
 	{
 		_crosshair?.Delete( true );
 		_crosshair = null;
