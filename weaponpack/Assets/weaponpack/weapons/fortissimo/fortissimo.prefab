@@ -165,7 +165,7 @@
         "BurnTime": 4,
         "FirePrefab": {
           "_type": "gameobject",
-          "prefab": "prefabs/engine/ignite.prefab"
+          "prefab": "weaponpack/effects/fire/fire.prefab"
         },
         "FireHue": 30
       },

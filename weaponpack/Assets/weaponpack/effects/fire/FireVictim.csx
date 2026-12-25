@@ -7,8 +7,14 @@ public sealed class FireVictim : Component
 {
 	const float DamageInterval = 0.5f;
 
-	/// <summary>Цвет, при котором огонь выглядит так, как его нарисовали в игре.</summary>
+	/// <summary>Цвет обычного рыжего огня.</summary>
 	public const float NormalHue = 30f;
+
+	// Насколько языки пламени отличаются друг от друга оттенком
+	const float HueSpread = 6f;
+
+	// Чуть меньше единицы, чтобы раскалённая середина светлела
+	const float Saturation = 0.86f;
 
 	float _damage;
 	int _ticksLeft;
@@ -73,51 +79,53 @@ public sealed class FireVictim : Component
 		flames.Flags |= GameObjectFlags.NotSaved;
 		flames.NetworkMode = NetworkMode.Never;
 
-		// У огня из игры свой урон, и он ничей. Наш урон должен засчитываться стрелку.
-		foreach ( var fire in flames.GetComponentsInChildren<FireDamage>( true ).ToArray() )
-			fire.Enabled = false;
-
 		foreach ( var emitter in flames.GetComponentsInChildren<ParticleModelEmitter>( true ).ToArray() )
 			emitter.Target = GameObject;
 
-		if ( hue != NormalHue )
-			Recolor( flames, hue - NormalHue );
+		SetColor( flames, hue );
 
 		flames.Enabled = true;
 		return flames;
 	}
 
-	static void Recolor( GameObject flames, float shift )
+	/// <summary>
+	/// Картинки нашего огня серые, поэтому цвет целиком задаётся здесь, а не смешивается с рыжим.
+	/// </summary>
+	static void SetColor( GameObject flames, float hue )
 	{
 		foreach ( var effect in flames.GetComponentsInChildren<ParticleEffect>( true ).ToArray() )
 		{
-			effect.Tint = Shift( effect.Tint, shift );
-			effect.Gradient = Shift( effect.Gradient, shift );
+			// Дым остаётся серым
+			if ( effect.Gradient.ConstantA.ToHsv().Saturation < 0.01f ) continue;
+
+			effect.Gradient = new ParticleGradient
+			{
+				Type = ParticleGradient.ValueType.Range,
+				Evaluation = ParticleGradient.EvaluationType.Particle,
+				ConstantA = FireColor( hue - HueSpread ),
+				ConstantB = FireColor( hue + HueSpread )
+			};
 		}
-
-		// Свет, который огонь бросает вокруг
-		foreach ( var light in flames.GetComponentsInChildren<ParticleLightRenderer>( true ).ToArray() )
-			light.LightColor = Shift( light.LightColor, shift );
 	}
 
-	static ParticleGradient Shift( ParticleGradient gradient, float shift )
+	static Color FireColor( float hue )
 	{
-		gradient.ConstantA = Shift( gradient.ConstantA, shift );
-		gradient.ConstantB = Shift( gradient.ConstantB, shift );
-		return gradient;
+		var color = PureColor( hue );
+
+		// Синий глазу кажется темнее жёлтого, поэтому немного выравниваем яркость
+		var even = MathF.Pow( Brightness( PureColor( NormalHue ) ) / Brightness( color ), 0.3f );
+		return new Color( color.r * even, color.g * even, color.b * even, 1f );
 	}
 
-	static Color Shift( Color color, float shift )
+	static Color PureColor( float hue )
 	{
-		var hsv = color.ToHsv();
+		Color color = new ColorHsv( (hue + 360f) % 360f, Saturation, 1f );
 
-		// У дыма цвета нет, он остаётся серым
-		if ( hsv.Saturation < 0.01f ) return color;
-
-		// Чем дальше от обычного цвета, тем он чище, иначе рыжий оттенок картинки огня его замутит
-		var pure = Math.Clamp( MathF.Abs( shift ) / 60f, 0f, 1f );
-		return hsv.WithHue( (hsv.Hue + shift + 360f) % 360f ).WithSaturation( MathX.Lerp( hsv.Saturation, 1f, pure ) );
+		// Частицы считают цвет в линейном виде, без этого оттенки уплывают
+		return new Color( MathF.Pow( color.r, 2.2f ), MathF.Pow( color.g, 2.2f ), MathF.Pow( color.b, 2.2f ), 1f );
 	}
+
+	static float Brightness( Color color ) => color.r * 0.2126f + color.g * 0.7152f + color.b * 0.0722f;
 
 	void Hurt()
 	{
