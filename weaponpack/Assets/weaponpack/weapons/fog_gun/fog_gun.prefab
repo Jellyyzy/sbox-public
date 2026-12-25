@@ -165,15 +165,15 @@
           "_type": "gameobject",
           "prefab": "weaponpack/effects/fog/fog_puff.prefab"
         },
-        "Size": 180,
-        "Puffs": 2,
-        "Opacity": 0.8,
-        "Life": 8,
+        "Size": 240,
+        "Puffs": 6,
+        "Opacity": 1,
+        "Life": 7,
         "Hue": 1,
-        "FullSpeed": 600,
-        "EmptySpeed": 300,
-        "Damage": 5,
-        "SlowSpeed": 0.6,
+        "FullSpeed": 500,
+        "EmptySpeed": 100,
+        "Damage": 8,
+        "SlowSpeed": 0.4,
         "BindTime": 5
       },
       {
