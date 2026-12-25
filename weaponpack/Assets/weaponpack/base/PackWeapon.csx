@@ -12,6 +12,11 @@ public class PackWeapon : IronSightsWeapon
 	[Property] public string WeaponId { get; set; } = "";
 
 	/// <summary>
+	/// Оставляют ли пули искры и дырки. Выключите для оружия, которое стреляет не пулями.
+	/// </summary>
+	[Property] public bool BulletMarks { get; set; } = true;
+
+	/// <summary>
 	/// Текущие значения всех ползунков. Меняет только хост, остальные игроки получают их по сети.
 	/// </summary>
 	[Sync( SyncFlags.FromHost )]
@@ -48,17 +53,47 @@ public class PackWeapon : IronSightsWeapon
 	//
 
 	/// <summary>
-	/// Вызывается у всех игроков для каждой пули. Модулям сообщает только хост, чтобы взрывы и урон не задваивались.
+	/// Вызывается у всех игроков для каждой пули. О попаданиях модулям сообщает только хост,
+	/// чтобы взрывы и урон не задваивались.
 	/// </summary>
 	protected override void OnShootEffects( ShotEffect shot )
 	{
-		base.OnShootEffects( shot );
+		// Следы движок рисует только при попадании, поэтому без следов сообщаем ему о промахе
+		base.OnShootEffects( BulletMarks ? shot : shot with { Hit = false } );
 
-		if ( !Networking.IsHost || !shot.Hit ) return;
 		if ( !IsReachable( shot.HitPosition ) ) return;
 
-		foreach ( var module in GetComponents<PackModule>().ToArray() )
+		var modules = GetComponents<PackModule>().ToArray();
+
+		if ( !shot.NoEvents && !Networking.IsDedicatedServer )
+		{
+			var direction = GetShotDirection( shot );
+			var muzzle = GetClearMuzzle();
+			foreach ( var module in modules )
+				module.OnShot( this, muzzle, direction );
+		}
+
+		if ( !Networking.IsHost || !shot.Hit ) return;
+
+		foreach ( var module in modules )
 			module.OnBulletHit( this, shot.HitPosition, shot.Normal, shot.HitObject );
+	}
+
+	/// <summary>
+	/// Точка на конце ствола. Если стрелок упёрся стволом в стену, то точка перед стеной.
+	/// </summary>
+	Vector3 GetClearMuzzle()
+	{
+		var muzzle = GetMuzzleTransform().Position;
+		if ( !HasOwner ) return muzzle;
+
+		var trace = Scene.Trace.Ray( Owner.EyeTransform.Position, muzzle )
+			.IgnoreGameObjectHierarchy( Owner.GameObject )
+			.WithoutTags( "trigger", "playerclip" )
+			.Radius( 4f )
+			.Run();
+
+		return trace.EndPosition;
 	}
 
 	/// <summary>
@@ -93,7 +128,7 @@ public class PackWeapon : IronSightsWeapon
 
 	protected virtual List<PackTunable> GetTunables()
 	{
-		return new List<PackTunable>
+		var list = new List<PackTunable>
 		{
 			new( "damage", "Стрельба", "Урон пули", 0f, 200f, 1f,
 				() => Ballistics.Damage, v => Ballistics = Ballistics with { Damage = v } ),
@@ -103,11 +138,18 @@ public class PackWeapon : IronSightsWeapon
 				() => Ballistics.SpreadBase.x, v => Ballistics = Ballistics with { SpreadBase = new Vector2( v, v ) } ),
 			new( "recoil", "Стрельба", "Отдача, градусы", 0f, 15f, 0.25f,
 				() => -RecoilPitch.x, v => RecoilPitch = new Vector2( -v, -v * 0.5f ) ),
-			new( "clip", "Магазин", "Патронов в магазине", 1f, 100f, 1f,
-				() => ClipMaxSize, v => ClipMaxSize = (int)MathF.Round( v ) ),
-			new( "reload", "Магазин", "Перезарядка, сек", 0.1f, 5f, 0.1f,
-				() => ReloadTime, v => ReloadTime = v ),
 		};
+
+		// Без патронов магазин и перезарядка ни на что не влияют
+		if ( UsesAmmo )
+		{
+			list.Add( new( "clip", "Магазин", "Патронов в магазине", 1f, 100f, 1f,
+				() => ClipMaxSize, v => ClipMaxSize = (int)MathF.Round( v ) ) );
+			list.Add( new( "reload", "Магазин", "Перезарядка, сек", 0.1f, 5f, 0.1f,
+				() => ReloadTime, v => ReloadTime = v ) );
+		}
+
+		return list;
 	}
 
 	/// <summary>

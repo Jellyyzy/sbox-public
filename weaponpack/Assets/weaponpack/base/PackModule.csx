@@ -12,6 +12,12 @@ public class PackModule : Component
 	public virtual void OnBulletHit( PackWeapon weapon, Vector3 position, Vector3 normal, GameObject target ) { }
 
 	/// <summary>
+	/// Оружие выстрелило. Вызывается у каждого игрока по одному разу на выстрел, поэтому здесь место
+	/// для эффектов, которые каждый рисует у себя сам. Урон и общие объекты делайте в OnBulletHit.
+	/// </summary>
+	public virtual void OnShot( PackWeapon weapon, Vector3 muzzle, Vector3 direction ) { }
+
+	/// <summary>
 	/// Числа этого модуля, для которых нужны ползунки в меню.
 	/// </summary>
 	public virtual List<PackTunable> GetTunables() => new();

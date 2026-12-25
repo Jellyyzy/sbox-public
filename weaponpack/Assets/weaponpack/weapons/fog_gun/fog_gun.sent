@@ -1,0 +1,8 @@
+{
+  "Prefab": "weaponpack/weapons/fog_gun/fog_gun.prefab",
+  "Title": "Туманная пушка",
+  "Description": "Заливает всё цветным туманом. Настройка: меню Q, утилиты, Weapon Pack.",
+  "Category": "Weapon",
+  "__references": [],
+  "__version": 0
+}

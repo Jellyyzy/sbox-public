@@ -1,0 +1,279 @@
+{
+  "RootObject": {
+    "__guid": "5eb313ff-543e-49f8-afe0-2d58318ddbd1",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fog_puff",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "particles",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.ParticleEffect",
+        "__guid": "bb05e348-ec36-4d7b-86ec-4845cc72087c",
+        "__enabled": true,
+        "Flags": 0,
+        "__version": 3,
+        "Alpha": {
+          "Type": "Curve",
+          "Evaluation": "Life",
+          "CurveA": [
+            {
+              "x": 0,
+              "y": 0,
+              "mode": "Linear"
+            },
+            {
+              "x": 0.03,
+              "y": 1,
+              "mode": "Linear"
+            },
+            {
+              "x": 0.5,
+              "y": 0.85,
+              "mode": "Linear"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "mode": "Linear"
+            }
+          ]
+        },
+        "AngularVelocity": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "ApplyAlpha": true,
+        "ApplyColor": true,
+        "ApplyRotation": true,
+        "ApplyShape": true,
+        "Bounce": 0.1,
+        "Brightness": 1,
+        "Bumpiness": 0,
+        "Collision": true,
+        "CollisionIgnore": "player",
+        "CollisionPrefab": null,
+        "CollisionPrefabAlign": false,
+        "CollisionPrefabChance": 1,
+        "CollisionPrefabRotation": 0,
+        "CollisionRadius": 6,
+        "ConstantMovement": {
+          "X": {
+            "Type": "Range",
+            "Evaluation": "Seed",
+            "Constants": "-6,6,0,0"
+          },
+          "Y": {
+            "Type": "Range",
+            "Evaluation": "Seed",
+            "Constants": "-6,6,0,0"
+          },
+          "Z": {
+            "Type": "Range",
+            "Evaluation": "Seed",
+            "Constants": "0,5,0,0"
+          }
+        },
+        "Damping": 1.6,
+        "DieOnCollisionChance": 0,
+        "FollowerPrefab": null,
+        "FollowerPrefabChance": 1,
+        "FollowerPrefabKill": true,
+        "Force": false,
+        "ForceDirection": "0,0,0",
+        "ForceScale": 1,
+        "ForceSpace": "World",
+        "Friction": 0.5,
+        "Gradient": {
+          "Type": "Range",
+          "Evaluation": "Particle",
+          "ConstantA": "0.21,0.88,0.75,1",
+          "ConstantB": "0.66,0.32,1,1"
+        },
+        "InitialPitch": 0,
+        "InitialRoll": {
+          "Type": "Range",
+          "Evaluation": "Seed",
+          "Constants": "0,360,0,0"
+        },
+        "InitialScale": 180,
+        "InitialVelocity": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "InitialYaw": 0,
+        "Lifetime": 8,
+        "LocalSpace": 0,
+        "MaxParticles": 600,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnParticleCreated": null,
+        "OnParticleDestroyed": null,
+        "OrbitalForce": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "OrbitalPull": 0,
+        "PerParticleTimeScale": 1,
+        "Pitch": 0,
+        "PreWarm": 0,
+        "PushStrength": 0,
+        "Roll": 0,
+        "Scale": {
+          "Type": "Curve",
+          "Evaluation": "Life",
+          "CurveA": [
+            {
+              "x": 0,
+              "y": 0.1,
+              "mode": "Linear"
+            },
+            {
+              "x": 0.06,
+              "y": 0.35,
+              "mode": "Linear"
+            },
+            {
+              "x": 0.25,
+              "y": 0.7,
+              "mode": "Linear"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "mode": "Linear"
+            }
+          ]
+        },
+        "SequenceFitToLifetime": false,
+        "SequenceId": 0,
+        "SequenceSpeed": {
+          "Type": "Range",
+          "Evaluation": "Seed",
+          "Constants": "0.1,0.18,0,0"
+        },
+        "SequenceTime": {
+          "Type": "Range",
+          "Evaluation": "Seed",
+          "Constants": "0,1,0,0"
+        },
+        "SheetSequence": true,
+        "SnapToFrame": false,
+        "StartDelay": 0,
+        "StartVelocity": 0,
+        "Stretch": 0,
+        "TimeScale": 1,
+        "Timing": "GameTime",
+        "Tint": "1,1,1,0.8",
+        "UsePrefabFeature": false,
+        "Yaw": 0
+      },
+      {
+        "__type": "Sandbox.ParticleSpriteRenderer",
+        "__guid": "38b39a1a-7554-4c48-be31-18de03d940a4",
+        "__enabled": true,
+        "Flags": 0,
+        "__version": 2,
+        "Additive": false,
+        "Alignment": "LookAtCamera",
+        "BlurAmount": 0.5,
+        "BlurOpacity": 0.5,
+        "BlurSpacing": 0.5,
+        "CameraFadeFar": 48,
+        "CameraFadeNear": 4,
+        "DepthFeather": 24,
+        "FaceVelocity": false,
+        "FogStrength": 1,
+        "LeadingTrail": true,
+        "Lighting": false,
+        "MotionBlur": false,
+        "NormalTexture": null,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Opaque": false,
+        "PlaybackSpeed": 1,
+        "Refraction": false,
+        "RefractionStrength": 8,
+        "RenderOptions": {
+          "GameLayer": true,
+          "OverlayLayer": false,
+          "BloomLayer": false,
+          "AfterUILayer": false
+        },
+        "RotationOffset": 0,
+        "Scale": 1,
+        "Shadows": false,
+        "SortMode": "ByDistance",
+        "Sprite": {
+          "$compiler": "embed",
+          "$source": null,
+          "data": {
+            "Animations": [
+              {
+                "Name": "Default",
+                "FrameRate": 15,
+                "Origin": "0.5,0.5",
+                "LoopMode": "Loop",
+                "Frames": [
+                  {
+                    "Texture": "weaponpack/effects/fog/fog_puff.vtex"
+                  }
+                ]
+              }
+            ],
+            "__references": null
+          },
+          "compiled": null
+        },
+        "StartingAnimationName": "Default",
+        "StretchFadeIn": 0,
+        "StretchLengthLimits": "0,2000",
+        "StretchTime": 0.1,
+        "TextureFilter": "Bilinear",
+        "VelocityStretch": false
+      },
+      {
+        "__type": "TemporaryEffect",
+        "__guid": "23481e60-61fa-49bb-9ded-98203eabba12",
+        "__enabled": true,
+        "Flags": 0,
+        "BecomeOrphan": false,
+        "DestroyAfterSeconds": 1,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "WaitForChildEffects": true
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
